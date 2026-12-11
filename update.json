@@ -1,25 +1,23 @@
 {
   "schema": 1,
-  "version": "3.6.1",
-  "publishedAt": "2026-12-11T17:13:47+08:00",
+  "version": "3.6.2",
+  "publishedAt": "2026-12-11T18:19:14+08:00",
   "channel": "stable",
-  "minVersion": "3.6.1",
+  "minVersion": "3.6.2",
   "notes": [
-    "**自动更新就绪**：闭源包保留 5 个极小的引导垫片（`launcher.py`、`server.py`、`updater.py`、`_kpl_bootstrap.py`、`version.py`，每个 10–14 行），它们只负责加载同名 `.pyc`，不含任何业务逻辑。有它们，更新器才能在闭源包里启动、应用补丁、完成清装。",
-    "**修覆盖安装后仍跑旧版**：启动器以前只读 `version.py` 的文本来判断已装版本，闭源包里只有 `version.pyc`，读不到就返回空，于是「旧进程还在跑就先停掉」那条保护整个失效——用户覆盖安装后双击，看到的还是旧界面。现在两种形态都能读。",
-    "**修离线补丁不执行**：`apply_pending_update()` 以前只认 `updater.py`，闭源包只有 `updater.pyc`，离线补丁分支永远不跑。现在两种都认。",
-    "**更新时不再误删自己的字节码**：清装后的缓存清理会保留本次安装的 `.pyc`，也不会再扫到 `data/backups` 里的回滚副本和 `runtime/` 缓存。",
-    "**发布前先跑测试**：发布脚本会在上传前执行一遍全量测试，不通过就中止，不带着红灯发版。"
+    "**更新通道迁移**：代码仓库转为私有，发行版改到只放下载的公开仓库",
+    "**为什么必须重装**：旧版里写死的清单地址指向已私有化的仓库，检查更新会失败；",
+    "其余同 3.6.1。"
   ],
   "patch": {
-    "url": "patch-3.6.1.zip",
-    "sha256": "b8e30b362f456c186c265159ad88c92eb7dca1c35735beb28cd28abc971db2f6",
-    "size": 60222797,
+    "url": "patch-3.6.2.zip",
+    "sha256": "91e62e40cb71ece2c996be42c608e7a07f6e1ffe0bce50b3155e3f9363c106a0",
+    "size": 60223705,
     "files": [
       {
         "path": "CHANGELOG.md",
-        "sha256": "86a9e8ec7f06c01e95f28897693cb2d20663808178c8aae8156e40cafe2e6aec",
-        "size": 320928
+        "sha256": "5a7d14959993aa49b7ca3ca9945d2abbcaf5661026faed7e02c99ecff79f8a05",
+        "size": 324873
       },
       {
         "path": "_kpl_bootstrap.py",
@@ -28,207 +26,207 @@
       },
       {
         "path": "analysis_api.pyc",
-        "sha256": "8016f02f15b996e08c7f52a73e1dd6492b845ce77d44d36894e932e185066638",
+        "sha256": "d9ab01f49d0a6874324d01169fe8e18929db2d3f8cf1b907b349a834c3708664",
         "size": 15205
       },
       {
         "path": "analysis_api.pyc.keep",
-        "sha256": "8016f02f15b996e08c7f52a73e1dd6492b845ce77d44d36894e932e185066638",
+        "sha256": "d9ab01f49d0a6874324d01169fe8e18929db2d3f8cf1b907b349a834c3708664",
         "size": 15205
       },
       {
         "path": "analysis_data.pyc",
-        "sha256": "1acfd9d767f9006814f556610ec64f8e33ebe55fd08cb03b07caebaa74c167d1",
+        "sha256": "49573b18396ce54a5a7d113090c546e996e0e5ea4ee9bd7c653337022c0c896c",
         "size": 199126
       },
       {
         "path": "analysis_data.pyc.keep",
-        "sha256": "1acfd9d767f9006814f556610ec64f8e33ebe55fd08cb03b07caebaa74c167d1",
+        "sha256": "49573b18396ce54a5a7d113090c546e996e0e5ea4ee9bd7c653337022c0c896c",
         "size": 199126
       },
       {
         "path": "analysis_period.pyc",
-        "sha256": "932d1c4dac3e0e1c89bdf02e9b174a880290f8f71e5f3d20d0a59aecc9734107",
+        "sha256": "3488eb2c2bd85058dbdfe3cf323a94fcf4e0a0225066471ada4903d1018cbfdd",
         "size": 167740
       },
       {
         "path": "analysis_period.pyc.keep",
-        "sha256": "932d1c4dac3e0e1c89bdf02e9b174a880290f8f71e5f3d20d0a59aecc9734107",
+        "sha256": "3488eb2c2bd85058dbdfe3cf323a94fcf4e0a0225066471ada4903d1018cbfdd",
         "size": 167740
       },
       {
         "path": "analysis_profile.pyc",
-        "sha256": "6d573e2fbfa97a7a9cc9a810ae1786a50fcf4533071ebb9ef3c1341dd8817a7c",
+        "sha256": "96286e117d8ccfe1c023f82cd97e8914d6d6ba3f410a122e61e751be8e5a45ef",
         "size": 46446
       },
       {
         "path": "analysis_profile.pyc.keep",
-        "sha256": "6d573e2fbfa97a7a9cc9a810ae1786a50fcf4533071ebb9ef3c1341dd8817a7c",
+        "sha256": "96286e117d8ccfe1c023f82cd97e8914d6d6ba3f410a122e61e751be8e5a45ef",
         "size": 46446
       },
       {
         "path": "announcement.pyc",
-        "sha256": "17b4560aa949138cf7d2b94f416538fb775b778717d1e9b1ac5794f9d4ecb59b",
+        "sha256": "8bcd6fffe248da008ccb79201c04a228c18f8ec28f4a9f78f98c810510f358ce",
         "size": 8636
       },
       {
         "path": "announcement.pyc.keep",
-        "sha256": "17b4560aa949138cf7d2b94f416538fb775b778717d1e9b1ac5794f9d4ecb59b",
+        "sha256": "8bcd6fffe248da008ccb79201c04a228c18f8ec28f4a9f78f98c810510f358ce",
         "size": 8636
       },
       {
         "path": "bp_facts.pyc",
-        "sha256": "99cab7578a987c1ee463a935e441cb62f9b96a86f54cca727458f0cf8e0d5403",
+        "sha256": "43b6eec731d3041610d0904314c251851ee2e695425d68600013ac0942767164",
         "size": 43792
       },
       {
         "path": "bp_facts.pyc.keep",
-        "sha256": "99cab7578a987c1ee463a935e441cb62f9b96a86f54cca727458f0cf8e0d5403",
+        "sha256": "43b6eec731d3041610d0904314c251851ee2e695425d68600013ac0942767164",
         "size": 43792
       },
       {
         "path": "briefing_api.pyc",
-        "sha256": "97381c7462dd4a282aa2947aba7d7fdb163612c0acfb4248bffe51426c88a68f",
+        "sha256": "994a2abdcd3d3c19fdcc3aaf8101a353bb54aeabf8f861ba30efe69c6e4f75f2",
         "size": 15687
       },
       {
         "path": "briefing_api.pyc.keep",
-        "sha256": "97381c7462dd4a282aa2947aba7d7fdb163612c0acfb4248bffe51426c88a68f",
+        "sha256": "994a2abdcd3d3c19fdcc3aaf8101a353bb54aeabf8f861ba30efe69c6e4f75f2",
         "size": 15687
       },
       {
         "path": "clean_bundle.part01",
-        "sha256": "f94378bb8383acf3543475ce498c5aa2048ae09bfb5801618f36d07c267c98f2",
+        "sha256": "5a2efec0bd98db6b801843c5de0e8e6e9a1fd43908ea95dc5259fc5b32e4dd3d",
         "size": 41943040
       },
       {
         "path": "clean_bundle.part02",
-        "sha256": "534cb4606a1cb4183e0935d780d666f70be029482f80b9a2320bb50d30a98db7",
-        "size": 15712687
+        "sha256": "62952848c7369e00b6372a4aaa58cc7d3fd05a9fb11bd669196429b814428ab5",
+        "size": 15713358
       },
       {
         "path": "clean_request.json",
-        "sha256": "532263a71f59f55051dd0c4771eb23eac1ad2547042b5eb88f6c177ba52aa364",
+        "sha256": "4a9d89713aeb7d9f32b66cd3f536be6fe2f3ddaf0fd1df10f648f90985a2a5b8",
         "size": 528
       },
       {
         "path": "counter_chain.pyc",
-        "sha256": "123cae6d4912859c2f6f0b6c81c6569c964b399cd07786d07d663408cb66d4f3",
+        "sha256": "c0182cc451e00b90ba0418f97416b7501a66082e5ce690b3eeeff90af6e68613",
         "size": 16483
       },
       {
         "path": "counter_chain.pyc.keep",
-        "sha256": "123cae6d4912859c2f6f0b6c81c6569c964b399cd07786d07d663408cb66d4f3",
+        "sha256": "c0182cc451e00b90ba0418f97416b7501a66082e5ce690b3eeeff90af6e68613",
         "size": 16483
       },
       {
         "path": "data_source_health.pyc",
-        "sha256": "7e406d309336625c2858b66abef7e4f125b801b4271f5230d16f36a64c887b1f",
+        "sha256": "cbe0f9113852dcf99f568e0aefe995aa71615e43fbf76f23682483d05e9db3d8",
         "size": 34669
       },
       {
         "path": "data_source_health.pyc.keep",
-        "sha256": "7e406d309336625c2858b66abef7e4f125b801b4271f5230d16f36a64c887b1f",
+        "sha256": "cbe0f9113852dcf99f568e0aefe995aa71615e43fbf76f23682483d05e9db3d8",
         "size": 34669
       },
       {
         "path": "datapack.pyc",
-        "sha256": "f879663a75c6e700a25c2d6bf16f5f1a2b061a3e4ff689ffee8cbbf0fc4bf208",
+        "sha256": "01fa11eb5decdb057f4ad8f953fac0798c85976536e69d8326ca3ce133440e98",
         "size": 33891
       },
       {
         "path": "datapack.pyc.keep",
-        "sha256": "f879663a75c6e700a25c2d6bf16f5f1a2b061a3e4ff689ffee8cbbf0fc4bf208",
+        "sha256": "01fa11eb5decdb057f4ad8f953fac0798c85976536e69d8326ca3ce133440e98",
         "size": 33891
       },
       {
         "path": "datapack_api.pyc",
-        "sha256": "ab904270b2d88e8edfef67b07788cb528de3593c3600f9c53ab477d2725cf29e",
+        "sha256": "5b9f75eb12f313be69833e9d31b6dad6ff846229ed2bf1e92711a4d267fa090a",
         "size": 8418
       },
       {
         "path": "datapack_api.pyc.keep",
-        "sha256": "ab904270b2d88e8edfef67b07788cb528de3593c3600f9c53ab477d2725cf29e",
+        "sha256": "5b9f75eb12f313be69833e9d31b6dad6ff846229ed2bf1e92711a4d267fa090a",
         "size": 8418
       },
       {
         "path": "datasource_graph.pyc",
-        "sha256": "c5d084ba57c1721898ec31640d08b1be6e7f02bcb8fb8e21044254494efbab3e",
+        "sha256": "2be971079b8103b931e64378efbaf13411db7d0d99a05cd16426fc4e6cabee6f",
         "size": 62869
       },
       {
         "path": "datasource_graph.pyc.keep",
-        "sha256": "c5d084ba57c1721898ec31640d08b1be6e7f02bcb8fb8e21044254494efbab3e",
+        "sha256": "2be971079b8103b931e64378efbaf13411db7d0d99a05cd16426fc4e6cabee6f",
         "size": 62869
       },
       {
         "path": "depth_api.pyc",
-        "sha256": "4c4a5fdd9900650734a416026a4c1b3cdf9a5f7077ef635e24048ac3d122859e",
+        "sha256": "7f5b4659364850b6ebd86b662df6fee293f2603fc15e24327584bf9cbea239f9",
         "size": 99658
       },
       {
         "path": "depth_api.pyc.keep",
-        "sha256": "4c4a5fdd9900650734a416026a4c1b3cdf9a5f7077ef635e24048ac3d122859e",
+        "sha256": "7f5b4659364850b6ebd86b662df6fee293f2603fc15e24327584bf9cbea239f9",
         "size": 99658
       },
       {
         "path": "grade_rules.pyc",
-        "sha256": "6657ce66718272c19c3a958922b53bc4a4b8f716dc43774a30e69acc5bcef793",
+        "sha256": "09c09b6499ad3a5931934b5bb42e973114c4ca379c2b43fd09b86b5da8c336c7",
         "size": 31800
       },
       {
         "path": "grade_rules.pyc.keep",
-        "sha256": "6657ce66718272c19c3a958922b53bc4a4b8f716dc43774a30e69acc5bcef793",
+        "sha256": "09c09b6499ad3a5931934b5bb42e973114c4ca379c2b43fd09b86b5da8c336c7",
         "size": 31800
       },
       {
         "path": "hero_archetypes.pyc",
-        "sha256": "34ba1e480e6806a288d9d1eba65cd2b37db184c87311c11d4d64197b8b701f18",
+        "sha256": "2470e6e675be0e22889c8a5012053865f2eca4c29ee39032636d39ab9204daf3",
         "size": 21576
       },
       {
         "path": "hero_archetypes.pyc.keep",
-        "sha256": "34ba1e480e6806a288d9d1eba65cd2b37db184c87311c11d4d64197b8b701f18",
+        "sha256": "2470e6e675be0e22889c8a5012053865f2eca4c29ee39032636d39ab9204daf3",
         "size": 21576
       },
       {
         "path": "hero_tags_store.pyc",
-        "sha256": "9ae4a1b3fd0cf0c1eed9d1443df50f5442614bd901a1b0f645d3c35b291e105f",
+        "sha256": "71c1a31f9215a20e92b5cb3dd9960c05c00b998c17f8a5a07996a200fefa61d1",
         "size": 6634
       },
       {
         "path": "hero_tags_store.pyc.keep",
-        "sha256": "9ae4a1b3fd0cf0c1eed9d1443df50f5442614bd901a1b0f645d3c35b291e105f",
+        "sha256": "71c1a31f9215a20e92b5cb3dd9960c05c00b998c17f8a5a07996a200fefa61d1",
         "size": 6634
       },
       {
         "path": "identity_canonical.pyc",
-        "sha256": "182adcf22f63e01fdcb0652f39585115e855551d6f275c4dc9f3e39794473cec",
+        "sha256": "0546bcd4db978f63f5159bf7d8d831852c554d01d7b2fa436a8bf35390f8b4dd",
         "size": 19679
       },
       {
         "path": "identity_canonical.pyc.keep",
-        "sha256": "182adcf22f63e01fdcb0652f39585115e855551d6f275c4dc9f3e39794473cec",
+        "sha256": "0546bcd4db978f63f5159bf7d8d831852c554d01d7b2fa436a8bf35390f8b4dd",
         "size": 19679
       },
       {
         "path": "identity_service.pyc",
-        "sha256": "3cfe44f8dc7e0a740070d812997affbf10122d81e863fd9be52a065f2161fb8e",
+        "sha256": "f77cf4c4430d1007b521fe75569067d6891e4c5ddc2469866e97bddde7cb1ca6",
         "size": 26646
       },
       {
         "path": "identity_service.pyc.keep",
-        "sha256": "3cfe44f8dc7e0a740070d812997affbf10122d81e863fd9be52a065f2161fb8e",
+        "sha256": "f77cf4c4430d1007b521fe75569067d6891e4c5ddc2469866e97bddde7cb1ca6",
         "size": 26646
       },
       {
         "path": "lane_resolver.pyc",
-        "sha256": "31c2c01b61db692645cb573e1532736057397b0bcc7300b125a91fa832870764",
+        "sha256": "de8835315dbf68a6be8bbd830a6d3478d502d697b8e99f6a1e41cdbed186f784",
         "size": 4640
       },
       {
         "path": "lane_resolver.pyc.keep",
-        "sha256": "31c2c01b61db692645cb573e1532736057397b0bcc7300b125a91fa832870764",
+        "sha256": "de8835315dbf68a6be8bbd830a6d3478d502d697b8e99f6a1e41cdbed186f784",
         "size": 4640
       },
       {
@@ -238,132 +236,132 @@
       },
       {
         "path": "launcher.pyc",
-        "sha256": "9714821f64228fdac9da7cb7ac3bdd1a5b7b8ac0f38eba2c11259d886212c2d6",
+        "sha256": "4ed86aae448f6fa4af5fb3209811b01789614cf1ccbc120f20983c1a927632fc",
         "size": 20912
       },
       {
         "path": "launcher.pyc.keep",
-        "sha256": "9714821f64228fdac9da7cb7ac3bdd1a5b7b8ac0f38eba2c11259d886212c2d6",
+        "sha256": "4ed86aae448f6fa4af5fb3209811b01789614cf1ccbc120f20983c1a927632fc",
         "size": 20912
       },
       {
         "path": "lineup_tags.pyc",
-        "sha256": "5c74bf980b27e575078826343480fbd05f0c0b2f3aa58f2c67764e34cc39a5fe",
+        "sha256": "5996af80bba4c02ec0d283e140d0f570bf6d55d40ba4f19d35036753a17ea64d",
         "size": 14901
       },
       {
         "path": "lineup_tags.pyc.keep",
-        "sha256": "5c74bf980b27e575078826343480fbd05f0c0b2f3aa58f2c67764e34cc39a5fe",
+        "sha256": "5996af80bba4c02ec0d283e140d0f570bf6d55d40ba4f19d35036753a17ea64d",
         "size": 14901
       },
       {
         "path": "match_facts.pyc",
-        "sha256": "10f99bbe3dda4ab391374b2be5ea58281e401fda9a3d2a8b120d3b62566f9efc",
+        "sha256": "fd3fef57c7a4643f2f24158c2e4aac660e3d7f406c422df994c18cb5de5197b0",
         "size": 53484
       },
       {
         "path": "match_facts.pyc.keep",
-        "sha256": "10f99bbe3dda4ab391374b2be5ea58281e401fda9a3d2a8b120d3b62566f9efc",
+        "sha256": "fd3fef57c7a4643f2f24158c2e4aac660e3d7f406c422df994c18cb5de5197b0",
         "size": 53484
       },
       {
         "path": "module_loader.pyc",
-        "sha256": "a07e25edf217c416900236c2f54ccef48f5929f9ac56f79b396b67178d9e327e",
+        "sha256": "123439cdf6ccdb2ef5fec681bf763a4b4a315aae8db1a4d96647efba7f2e1c82",
         "size": 2264
       },
       {
         "path": "module_loader.pyc.keep",
-        "sha256": "a07e25edf217c416900236c2f54ccef48f5929f9ac56f79b396b67178d9e327e",
+        "sha256": "123439cdf6ccdb2ef5fec681bf763a4b4a315aae8db1a4d96647efba7f2e1c82",
         "size": 2264
       },
       {
         "path": "opponent_identity.pyc",
-        "sha256": "b85a04da468e6db3a6154db6fa0f4935a79f9d66b6251a9942e31a366357e2e6",
+        "sha256": "fe5f3495f1ecfa9512f6ead1c42c4c59951d54606cd4b5417241321008926bb1",
         "size": 16796
       },
       {
         "path": "opponent_identity.pyc.keep",
-        "sha256": "b85a04da468e6db3a6154db6fa0f4935a79f9d66b6251a9942e31a366357e2e6",
+        "sha256": "fe5f3495f1ecfa9512f6ead1c42c4c59951d54606cd4b5417241321008926bb1",
         "size": 16796
       },
       {
         "path": "peak_crawl.pyc",
-        "sha256": "c6ffa0a4b09780f63b65ecac4fd0b2560348ee63f0d49d21e582a4603ee539b5",
+        "sha256": "f87a6f4311b98f9e9283a3f7b9e00f598287c0bdbc895b78b85234291c165598",
         "size": 37459
       },
       {
         "path": "peak_crawl.pyc.keep",
-        "sha256": "c6ffa0a4b09780f63b65ecac4fd0b2560348ee63f0d49d21e582a4603ee539b5",
+        "sha256": "f87a6f4311b98f9e9283a3f7b9e00f598287c0bdbc895b78b85234291c165598",
         "size": 37459
       },
       {
         "path": "replay_timeline_build.pyc",
-        "sha256": "32f24633529cf3327135830eaee3a7b8025c23a4461000ba5c6cb1ef43567f6f",
+        "sha256": "dba3c5c5ce5a2bfb9b01dda8c746d17b4ffafd5e8649059a85a39347a3d7723a",
         "size": 17782
       },
       {
         "path": "replay_timeline_build.pyc.keep",
-        "sha256": "32f24633529cf3327135830eaee3a7b8025c23a4461000ba5c6cb1ef43567f6f",
+        "sha256": "dba3c5c5ce5a2bfb9b01dda8c746d17b4ffafd5e8649059a85a39347a3d7723a",
         "size": 17782
       },
       {
         "path": "scripts/audit_camp_lanes.pyc",
-        "sha256": "393234a0be44f8c55ac329b9a41e6288d18e2918e415258507e3bfdee1eabc4c",
+        "sha256": "9011201bd46cdfb7d7aa955e1745e8e8fba7b7a4f1192324754e7c19bccf773e",
         "size": 17109
       },
       {
         "path": "scripts/audit_camp_lanes.pyc.keep",
-        "sha256": "393234a0be44f8c55ac329b9a41e6288d18e2918e415258507e3bfdee1eabc4c",
+        "sha256": "9011201bd46cdfb7d7aa955e1745e8e8fba7b7a4f1192324754e7c19bccf773e",
         "size": 17109
       },
       {
         "path": "scripts/audit_workspace_data.pyc",
-        "sha256": "23b516115d776cbd8abc44c459115d25541240bc6f8df491b036875ffba1f8cd",
+        "sha256": "2c85f40205b4cce7c7dda107af05cf1c355db17e270058a41248386e1137b5c4",
         "size": 21482
       },
       {
         "path": "scripts/audit_workspace_data.pyc.keep",
-        "sha256": "23b516115d776cbd8abc44c459115d25541240bc6f8df491b036875ffba1f8cd",
+        "sha256": "2c85f40205b4cce7c7dda107af05cf1c355db17e270058a41248386e1137b5c4",
         "size": 21482
       },
       {
         "path": "scripts/diagnose_team_resolution.pyc",
-        "sha256": "4e0c319bd8f5722d4598295ca706292ca4f9c7f9f569413ae317c074b4ae6e77",
+        "sha256": "a091c4aa8a024b2be8207f2305a0c9b6793cc51b3b565179dc89f09c6eeffcb6",
         "size": 20046
       },
       {
         "path": "scripts/diagnose_team_resolution.pyc.keep",
-        "sha256": "4e0c319bd8f5722d4598295ca706292ca4f9c7f9f569413ae317c074b4ae6e77",
+        "sha256": "a091c4aa8a024b2be8207f2305a0c9b6793cc51b3b565179dc89f09c6eeffcb6",
         "size": 20046
       },
       {
         "path": "scripts/diagnose_update_channel.pyc",
-        "sha256": "6d60043389d4ae431cd8aeac9f7828155ca6a4cba75e4b3182bd5a9802ac9782",
+        "sha256": "b7384b58bd9f3485b4ef1fd6ebea8266e7b09d5d56410ce9747f5cc6e3c1eeca",
         "size": 11913
       },
       {
         "path": "scripts/diagnose_update_channel.pyc.keep",
-        "sha256": "6d60043389d4ae431cd8aeac9f7828155ca6a4cba75e4b3182bd5a9802ac9782",
+        "sha256": "b7384b58bd9f3485b4ef1fd6ebea8266e7b09d5d56410ce9747f5cc6e3c1eeca",
         "size": 11913
       },
       {
         "path": "scripts/make_release.pyc",
-        "sha256": "3993a2bbcb92cb15e489f3c66b96fcb02274e6e082d437210f721a77733eacaa",
+        "sha256": "34bc28e01e08f9928ceb779773f1ff34234b3c4d7791f32edd2be6250f0ff0af",
         "size": 74028
       },
       {
         "path": "scripts/make_release.pyc.keep",
-        "sha256": "3993a2bbcb92cb15e489f3c66b96fcb02274e6e082d437210f721a77733eacaa",
+        "sha256": "34bc28e01e08f9928ceb779773f1ff34234b3c4d7791f32edd2be6250f0ff0af",
         "size": 74028
       },
       {
         "path": "scripts/sync_new_heroes.pyc",
-        "sha256": "758941daafdd361f4cce347c7ebe47c61b36365c10b8a290cbb9920ff9b74849",
+        "sha256": "8f81ec08dcbb98ac483cd9587061bb174fe31b4f1599e296801ada9c3da858ad",
         "size": 14914
       },
       {
         "path": "scripts/sync_new_heroes.pyc.keep",
-        "sha256": "758941daafdd361f4cce347c7ebe47c61b36365c10b8a290cbb9920ff9b74849",
+        "sha256": "8f81ec08dcbb98ac483cd9587061bb174fe31b4f1599e296801ada9c3da858ad",
         "size": 14914
       },
       {
@@ -373,72 +371,72 @@
       },
       {
         "path": "server.pyc",
-        "sha256": "f8ddc0b9ff2f4cfca7de0f568863ec5774f2068e7507d3d4a6262a426b544ea7",
+        "sha256": "9eb0b555b9d52f6b135f2d94a832f56c83c07e341660457fc66622594813450d",
         "size": 323776
       },
       {
         "path": "server.pyc.keep",
-        "sha256": "f8ddc0b9ff2f4cfca7de0f568863ec5774f2068e7507d3d4a6262a426b544ea7",
+        "sha256": "9eb0b555b9d52f6b135f2d94a832f56c83c07e341660457fc66622594813450d",
         "size": 323776
       },
       {
         "path": "studio_api.pyc",
-        "sha256": "b8683ebbce6c07593959f119eb7baf4e277ccfb3b8e2e12644f84886a5f388d1",
+        "sha256": "c794c05bfcf865f42a9f69d100568364ac0c548c56a5afee279abaa7478d1926",
         "size": 265280
       },
       {
         "path": "studio_api.pyc.keep",
-        "sha256": "b8683ebbce6c07593959f119eb7baf4e277ccfb3b8e2e12644f84886a5f388d1",
+        "sha256": "c794c05bfcf865f42a9f69d100568364ac0c548c56a5afee279abaa7478d1926",
         "size": 265280
       },
       {
         "path": "team_clusters.pyc",
-        "sha256": "b66dba51d3e1837e23afc4d959571913ae6451ded5b1e54f95005241b7ae1b6b",
+        "sha256": "9e09ad681ad91661f495b7e59d259eb2225a0f42c65563ac164eecb76eb9fe90",
         "size": 164938
       },
       {
         "path": "team_clusters.pyc.keep",
-        "sha256": "b66dba51d3e1837e23afc4d959571913ae6451ded5b1e54f95005241b7ae1b6b",
+        "sha256": "9e09ad681ad91661f495b7e59d259eb2225a0f42c65563ac164eecb76eb9fe90",
         "size": 164938
       },
       {
         "path": "tools/camp_auth.pyc",
-        "sha256": "cc2cbbdb52fc3f0f6c0d5ee5120e3ec428a2c8c958ffb5128c3ca88f3bcda64b",
+        "sha256": "8dc7769df390e6c363bef0ae4bd5812f9a588bc103a6d8e6ff6ca811cf369fcb",
         "size": 26777
       },
       {
         "path": "tools/camp_auth.pyc.keep",
-        "sha256": "cc2cbbdb52fc3f0f6c0d5ee5120e3ec428a2c8c958ffb5128c3ca88f3bcda64b",
+        "sha256": "8dc7769df390e6c363bef0ae4bd5812f9a588bc103a6d8e6ff6ca811cf369fcb",
         "size": 26777
       },
       {
         "path": "tools/camp_client.pyc",
-        "sha256": "e38ecc200326aafb4119bed27a8c2191b4d03477ef3d33679a7b447159c91135",
+        "sha256": "7deb479b1c7f40329a80edf5f667eb7e6bbca2060a7f1eba335ba6eb5ad57dd6",
         "size": 12919
       },
       {
         "path": "tools/camp_client.pyc.keep",
-        "sha256": "e38ecc200326aafb4119bed27a8c2191b4d03477ef3d33679a7b447159c91135",
+        "sha256": "7deb479b1c7f40329a80edf5f667eb7e6bbca2060a7f1eba335ba6eb5ad57dd6",
         "size": 12919
       },
       {
         "path": "tools/camp_sync.pyc",
-        "sha256": "b23244de5c56a0d8d5adae0cd38303df12d69fe8f299bbcf050893a4b07d8f84",
+        "sha256": "89899b2752b89f0ba2461955cd208441c44d882dfeb2e2cf21006118ca8981c2",
         "size": 18830
       },
       {
         "path": "tools/camp_sync.pyc.keep",
-        "sha256": "b23244de5c56a0d8d5adae0cd38303df12d69fe8f299bbcf050893a4b07d8f84",
+        "sha256": "89899b2752b89f0ba2461955cd208441c44d882dfeb2e2cf21006118ca8981c2",
         "size": 18830
       },
       {
         "path": "update_client.pyc",
-        "sha256": "13a649c1679e42718817c59aae7eaabba124942034c9fb799e766c1c6362299b",
+        "sha256": "6ef9da098172406bd9c9da940a58a3e0ed755ef84d57a571f605a44bf384cec5",
         "size": 26556
       },
       {
         "path": "update_client.pyc.keep",
-        "sha256": "13a649c1679e42718817c59aae7eaabba124942034c9fb799e766c1c6362299b",
+        "sha256": "6ef9da098172406bd9c9da940a58a3e0ed755ef84d57a571f605a44bf384cec5",
         "size": 26556
       },
       {
@@ -448,28 +446,28 @@
       },
       {
         "path": "updater.pyc",
-        "sha256": "3ce21de56b78d58bbd1358e3a1ef751e5b4ac006ea86f27b909fe9996a37a985",
+        "sha256": "c4d7f010bb5fa80da26246aead17991279e44f92bc19c183bfe4257229655d98",
         "size": 61270
       },
       {
         "path": "updater.pyc.keep",
-        "sha256": "3ce21de56b78d58bbd1358e3a1ef751e5b4ac006ea86f27b909fe9996a37a985",
+        "sha256": "c4d7f010bb5fa80da26246aead17991279e44f92bc19c183bfe4257229655d98",
         "size": 61270
       },
       {
         "path": "v3/deep_analysis.pyc",
-        "sha256": "94659f27681302158b955b7f1b7ece43271ffa62fc9fc568803683195d21718c",
+        "sha256": "ec3eace5fc26717925b08258b93c810236ccbb1ff47e5af64937dcc03c62c9de",
         "size": 8724
       },
       {
         "path": "v3/deep_analysis.pyc.keep",
-        "sha256": "94659f27681302158b955b7f1b7ece43271ffa62fc9fc568803683195d21718c",
+        "sha256": "ec3eace5fc26717925b08258b93c810236ccbb1ff47e5af64937dcc03c62c9de",
         "size": 8724
       },
       {
         "path": "v3/public/app.js",
-        "sha256": "d657e77ff99e8a440a82992c7550b3cbdc1dde6e5fd431f3d3186e8b8c1b1a85",
-        "size": 324299
+        "sha256": "4f1910e1a105482ed6ad0096871afe3d51a8c56f8a3a7867e3b986253d81cd03",
+        "size": 329520
       },
       {
         "path": "v3/public/archive-ledger.css",
@@ -618,8 +616,8 @@
       },
       {
         "path": "v3/public/help-content.js",
-        "sha256": "554d53023ad3b3a4ff9d8c6edfe0b00e7983cc32aa4c0af10967a80608a5b612",
-        "size": 133546
+        "sha256": "7ca3db5d2d6a8247d9e049e61e22db08107eb48fb0988610eb0488941c95d6bc",
+        "size": 133556
       },
       {
         "path": "v3/public/hero-compare.js",
@@ -818,8 +816,8 @@
       },
       {
         "path": "v3/public/start.js",
-        "sha256": "293c689f6af3dc597732e66c1af0ecf387ad4d23d92162ec4ef4351c0e25e632",
-        "size": 7382
+        "sha256": "6cc3ac0db5feb670aff43d524744c547a1edbe01739338969639c43eefc50409",
+        "size": 7527
       },
       {
         "path": "v3/public/style.css",
@@ -913,37 +911,37 @@
       },
       {
         "path": "v3/serve.pyc",
-        "sha256": "f5281e7eab7b3e65b294191c87d161cecaffd11ebab8c23db96f459711444936",
+        "sha256": "8d57672613073e0d524891d1d2a53128050761c5fae4b84a69e4e41d389aee59",
         "size": 505781
       },
       {
         "path": "v3/serve.pyc.keep",
-        "sha256": "f5281e7eab7b3e65b294191c87d161cecaffd11ebab8c23db96f459711444936",
+        "sha256": "8d57672613073e0d524891d1d2a53128050761c5fae4b84a69e4e41d389aee59",
         "size": 505781
       },
       {
         "path": "version.py",
-        "sha256": "dfd03f603d629e7cc9aa19b5fe9ea2d035b7c909123b601fff0c996204ee66a5",
-        "size": 334
+        "sha256": "bb2af80e430d406383061c2eeba92925ce12b7fb29ff9784a47100a665abf0c3",
+        "size": 341
       },
       {
         "path": "workbench_api.pyc",
-        "sha256": "87c030361e99835f793d3e82551b4d76cae1dfc3ff99855ad3d88632fc2593c3",
+        "sha256": "f233df5818a09d4e7c4ce7d2d30ee7b6794ed6af06ee8311844785bc810d34a0",
         "size": 4083
       },
       {
         "path": "workbench_api.pyc.keep",
-        "sha256": "87c030361e99835f793d3e82551b4d76cae1dfc3ff99855ad3d88632fc2593c3",
+        "sha256": "f233df5818a09d4e7c4ce7d2d30ee7b6794ed6af06ee8311844785bc810d34a0",
         "size": 4083
       },
       {
         "path": "workspace_store.pyc",
-        "sha256": "3fcd0a47348370390c5bd77a6529ff19568762465cbcd2818d6f625bf752e2b6",
+        "sha256": "7e7c135bcbd3f68c1e2dccea5277890c78a55e7ee9691206169d174a5c41f8ce",
         "size": 241778
       },
       {
         "path": "workspace_store.pyc.keep",
-        "sha256": "3fcd0a47348370390c5bd77a6529ff19568762465cbcd2818d6f625bf752e2b6",
+        "sha256": "7e7c135bcbd3f68c1e2dccea5277890c78a55e7ee9691206169d174a5c41f8ce",
         "size": 241778
       }
     ],
@@ -991,11 +989,11 @@
       "workspace_store.py"
     ]
   },
-  "releaseName": "3.6.1：自动更新就绪版",
+  "releaseName": "3.6.2：更新通道迁移",
   "releaseDate": "2026-12-11",
   "full": {
-    "url": "KPL-Scrim-Lab-3.6.1-full.zip",
-    "sha256": "7efaf327890e7ce3b070fd723e7dc44d19906cc11c9d947fa75e283695b6a828",
-    "size": 195172521
+    "url": "KPL-Scrim-Lab-3.6.2-full.zip",
+    "sha256": "5579c29e0fbe748eeda921111aaef7c5b0b4280b4a9008cf370a7fc7715740b6",
+    "size": 195172769
   }
 }
